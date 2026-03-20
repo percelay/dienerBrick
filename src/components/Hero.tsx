@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function Hero() {
   return (
     <section className="relative min-h-[85vh] flex items-center overflow-hidden">
-      {/* Background image */}
+      {/* Background image — no tint */}
       <Image
         src="/brickhero.jpeg"
         alt="Brick masonry architecture"
@@ -12,13 +12,11 @@ export default function Hero() {
         className="object-cover"
         sizes="100vw"
       />
-      {/* Dark overlay for contrast */}
-      <div className="absolute inset-0 bg-gradient-to-br from-mortar-900/85 via-stone-900/75 to-brick-900/70" />
-      {/* Warm bottom overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-brick-900/30 to-transparent" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-8">
-        <div className="max-w-3xl">
+      <div className="relative z-10 mx-auto max-w-7xl w-full px-6 py-24 lg:px-8">
+        <div
+          className="max-w-3xl text-left rounded-2xl bg-mortar-900/80 backdrop-blur-sm px-8 py-10 sm:px-12 sm:py-14"
+        >
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-brick-300">
             Est. 1925
           </p>
