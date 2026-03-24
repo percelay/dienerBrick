@@ -69,6 +69,8 @@ export default function Services() {
                 eyebrow="Photo position 03"
                 title="Sample boards and material review"
                 brief="Required photo: architects or clients reviewing sample boards, brick pulls, and mortar colors in warm natural light."
+                imageSrc="/branch2/brickboard.jpg"
+                imageAlt="Brick sample board and material review display"
                 className="mt-8 min-h-[18rem]"
               />
             </div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Camera } from "lucide-react";
 
 type PhotoPlaceholderProps = {
@@ -6,6 +7,10 @@ type PhotoPlaceholderProps = {
   brief: string;
   className?: string;
   tone?: "warm" | "light" | "dark";
+  imageSrc?: string;
+  imageAlt?: string;
+  priority?: boolean;
+  sizes?: string;
 };
 
 export default function PhotoPlaceholder({
@@ -14,6 +19,10 @@ export default function PhotoPlaceholder({
   brief,
   className,
   tone = "warm",
+  imageSrc,
+  imageAlt,
+  priority = false,
+  sizes = "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw",
 }: PhotoPlaceholderProps) {
   const toneClass =
     tone === "light"
@@ -21,6 +30,41 @@ export default function PhotoPlaceholder({
       : tone === "dark"
         ? "photo-placeholder-dark"
         : "";
+
+  if (imageSrc) {
+    return (
+      <div
+        className={[
+          "photo-placeholder",
+          toneClass,
+          "flex h-full flex-col justify-between",
+          className,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        <Image
+          src={imageSrc}
+          alt={imageAlt ?? title}
+          fill
+          priority={priority}
+          sizes={sizes}
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/10" />
+        <div className="relative z-10 flex h-full flex-col justify-between p-6 text-white sm:p-8">
+          <span className="inline-flex self-start rounded-full border border-white/20 bg-black/20 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.24em] backdrop-blur-sm">
+            {eyebrow}
+          </span>
+          <div className="max-w-xl">
+            <h3 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">
+              {title}
+            </h3>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

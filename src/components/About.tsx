@@ -76,6 +76,8 @@ export default function About() {
               eyebrow="Photo position 01"
               title="Craftsmanship and bond detail"
               brief="Required photo: a portrait-oriented close-up of a mason at work or a richly lit brick bond detail with depth, shadow, and tactile texture."
+              imageSrc="/branch2/brickmason.jpg"
+              imageAlt="Brick mason working on a detailed masonry installation"
               className="min-h-[34rem]"
             />
             <PhotoPlaceholder

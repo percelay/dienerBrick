@@ -55,6 +55,8 @@ export default function Products() {
             eyebrow="Photo position 04"
             title="Material library wall"
             brief="Required photo: a straight-on view of an impeccably organized wall of brick, block, cast stone, and mortar samples."
+            imageSrc="/branch2/brick material board.jpg"
+            imageAlt="Brick and masonry material sample board display"
             className="min-h-[18rem]"
           />
         </div>

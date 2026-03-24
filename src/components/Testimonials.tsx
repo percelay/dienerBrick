@@ -40,6 +40,8 @@ export default function Testimonials() {
               eyebrow="Photo position 05"
               title="Institutional facade in clean light"
               brief="Required photo: a wide exterior of a civic, campus, or institutional building showing strong brick massing and architectural rhythm."
+              imageSrc="/branch2/brick facade clean light.jpg"
+              imageAlt="Brick facade photographed in clean natural light"
               className="min-h-[28rem]"
             />
           </div>

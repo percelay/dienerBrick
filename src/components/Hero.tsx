@@ -28,7 +28,7 @@ export default function Hero() {
               Architectural brick, block, cast stone, and mortar
             </p>
             <h1 className="mt-5 font-serif text-5xl font-semibold leading-[0.94] text-[color:var(--color-ink-950)] sm:text-6xl xl:text-[5.4rem]">
-              Architectural brick with the weight of a century behind it.
+              Brick by brick
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[color:var(--color-ink-600)] sm:text-xl">
               Diener Brick guides architects, contractors, owners, and developers
@@ -72,6 +72,10 @@ export default function Hero() {
               eyebrow="Hero photography"
               title="Signature architectural facade"
               brief="Required photo: a wide, magazine-caliber exterior of a premium brick building at golden hour. Horizontal composition, clean sky, crisp shadow lines, and no visible clutter."
+              imageSrc="/branch2/Dienerbrickhero2.jpg"
+              imageAlt="Premium brick exterior in warm clean light"
+              priority
+              sizes="(max-width: 1024px) 100vw, 48vw"
               className="min-h-[28rem] sm:min-h-[36rem] xl:min-h-[44rem]"
             />
 
