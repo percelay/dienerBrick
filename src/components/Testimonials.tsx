@@ -1,39 +1,74 @@
 import { Quote } from "lucide-react";
+import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="py-20 lg:py-28 bg-stone-800">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brick-400">
-            Testimonials
-          </p>
-          <h2 className="mt-3 font-serif text-3xl font-bold text-white sm:text-4xl">
-            What Our Clients Say
-          </h2>
-        </div>
+    <section id="gallery" className="scroll-mt-28 py-24 lg:py-32">
+      <div className="mx-auto max-w-[90rem] px-6 lg:px-8">
+        <div className="grid gap-8 xl:grid-cols-[1.12fr_0.88fr] xl:items-start">
+          <div>
+            <p className="eyebrow text-[color:var(--color-brick-500)]">
+              Selected Work
+            </p>
+            <h2 className="mt-4 font-serif text-4xl font-semibold leading-tight text-[color:var(--color-ink-950)] sm:text-5xl">
+              Leave room for photography that proves the material.
+            </h2>
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-[color:var(--color-ink-600)]">
+              The page is intentionally structured around strong architectural
+              imagery. Each position below is a built-in place for final photography
+              without changing the layout once the right images are ready.
+            </p>
+          </div>
 
-        <div className="mx-auto mt-16 max-w-3xl">
-          <div className="relative rounded-2xl bg-stone-700/50 p-10 lg:p-14">
-            <Quote className="absolute top-6 left-6 h-10 w-10 text-brick-500/30" />
-            <blockquote className="relative z-10">
-              <p className="text-lg leading-relaxed text-stone-200 lg:text-xl lg:leading-relaxed">
-                &ldquo;Diener Brick is a top notch brick company that I trust to
-                deliever what they say on time and with excellent results. They
-                really know their stuff and answered all my questions immediately.
-                If I had to recommend anyone it would definately be
-                Diener!&rdquo;
+          <div className="dark-panel px-8 py-8 sm:px-10 sm:py-10">
+            <Quote className="h-10 w-10 text-[rgba(223,195,155,0.7)]" />
+            <blockquote className="mt-6">
+              <p className="font-serif text-2xl leading-snug text-white sm:text-[1.95rem]">
+                &quot;Diener Brick delivers what they promise, on time, and with the
+                kind of product knowledge that makes every decision easier.&quot;
               </p>
-              <footer className="mt-8 flex items-center gap-4">
-                <div className="h-px flex-1 bg-stone-600" />
-                <div className="text-right">
-                  <p className="font-semibold text-white">Tim Woodworth</p>
-                  <p className="text-sm text-stone-400">
-                    President, Morgan Group
-                  </p>
-                </div>
+              <footer className="mt-8 text-sm uppercase tracking-[0.18em] text-[color:var(--color-sand-300)]">
+                Tim Woodworth - President, Morgan Group
               </footer>
             </blockquote>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <PhotoPlaceholder
+              eyebrow="Photo position 05"
+              title="Institutional facade in clean light"
+              brief="Required photo: a wide exterior of a civic, campus, or institutional building showing strong brick massing and architectural rhythm."
+              className="min-h-[28rem]"
+            />
+          </div>
+          <div className="lg:col-span-5">
+            <PhotoPlaceholder
+              tone="light"
+              eyebrow="Photo position 06"
+              title="Residential entry detail"
+              brief="Required photo: a close, design-forward shot of a premium residential entry, arch, or wall detail with rich handmade texture."
+              className="min-h-[28rem]"
+            />
+          </div>
+          <div className="lg:col-span-5">
+            <PhotoPlaceholder
+              tone="dark"
+              eyebrow="Photo position 07"
+              title="Mixed-use contemporary composition"
+              brief="Required photo: a tighter urban composition where brick meets metal, glass, or cast stone with crisp lines and strong contrast."
+              className="min-h-[18rem]"
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <PhotoPlaceholder
+              tone="light"
+              eyebrow="Photo position 08"
+              title="Showroom consultation moment"
+              brief="Required photo: a candid consultation scene with hands on samples, palette boards on table, and visible brick texture in frame."
+              className="min-h-[18rem]"
+            />
           </div>
         </div>
       </div>

@@ -1,63 +1,90 @@
-import { Building2, Handshake, Award } from "lucide-react";
+import { Building2, Handshake, Ruler } from "lucide-react";
+import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 
-const highlights = [
+const pillars = [
   {
     icon: Building2,
-    label: "Founded 1925",
-    detail: "Nearly a century of masonry expertise",
+    title: "Design center and showroom",
+    detail: "A physical place to compare materials, board combinations, and decisions in real light.",
   },
   {
     icon: Handshake,
-    label: "25+ Year Partnerships",
-    detail: "Long-standing manufacturer relationships",
+    title: "Relationships that endure",
+    detail: "Top manufacturer partnerships that have held for decades, not just purchase orders.",
   },
   {
-    icon: Award,
-    label: "Expert Consulting",
-    detail: "Deep product knowledge and personal attention",
+    icon: Ruler,
+    title: "Judgment on specification",
+    detail: "Deep product knowledge that helps teams match intent, budget, availability, and performance.",
   },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-20 lg:py-28 bg-white">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
-          {/* Text */}
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brick-500">
-              About Us
-            </p>
-            <h2 className="mt-3 font-serif text-3xl font-bold text-stone-900 sm:text-4xl">
-              A Legacy of Excellence in Masonry
+    <section id="about" className="scroll-mt-28 py-24 lg:py-32">
+      <div className="mx-auto max-w-[90rem] px-6 lg:px-8">
+        <div className="grid gap-8 xl:grid-cols-[1.04fr_0.96fr]">
+          <div className="section-panel px-8 py-10 sm:px-10 sm:py-12">
+            <p className="eyebrow text-[color:var(--color-brick-500)]">Legacy</p>
+            <h2 className="mt-4 font-serif text-4xl font-semibold leading-tight text-[color:var(--color-ink-950)] sm:text-5xl">
+              Built on relationships, trusted where material decisions matter.
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-stone-600">
-              Founded in 1925 by L.W. Diener, Diener Brick Company is a leading
-              supplier of commercial, architectural, and custom residential masonry
-              products. Operating from our Design Center and Showroom in
-              Collingswood, NJ, we pride ourselves on partnerships with top
-              manufacturers that span over 25 years. We ensure successful projects
-              through expert consulting, deep product knowledge, and personal
-              attention to detail.
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-[color:var(--color-ink-600)]">
+              Founded in 1925 by L.W. Diener, Diener Brick Company has spent nearly
+              a century helping commercial, architectural, and custom residential
+              projects select masonry materials with more clarity and less friction.
             </p>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-[color:var(--color-ink-600)]">
+              From the Collingswood design center and showroom, the team supports
+              architects, contractors, owners, and developers with expert
+              consulting, sample boards, matching, and technical assistance that
+              stays useful once the project leaves the conference room.
+            </p>
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              {pillars.map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="rounded-[1.65rem] border border-[color:rgba(70,42,29,0.08)] bg-white/55 p-5"
+                >
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[rgba(158,77,46,0.1)] text-[color:var(--color-brick-600)]">
+                    <pillar.icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-5 font-serif text-xl font-semibold text-[color:var(--color-ink-950)]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-[color:var(--color-ink-600)]">
+                    {pillar.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 rounded-[1.8rem] border border-[color:rgba(70,42,29,0.08)] bg-[rgba(107,73,53,0.06)] p-6 sm:p-7">
+              <p className="eyebrow text-[color:var(--color-brick-500)]">
+                Why this matters
+              </p>
+              <p className="mt-4 max-w-2xl font-serif text-2xl leading-snug text-[color:var(--color-ink-900)]">
+                Clients are not just buying brick. They are buying confidence in the
+                palette, the match, the schedule, and the support behind the wall.
+              </p>
+            </div>
           </div>
 
-          {/* Highlights */}
-          <div className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1">
-            {highlights.map((item) => (
-              <div
-                key={item.label}
-                className="flex items-start gap-4 rounded-xl border border-border bg-stone-50 p-6 transition-colors hover:border-brick-200"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brick-100 text-brick-600">
-                  <item.icon className="h-6 w-6" />
-                </div>
-                <div>
-                  <p className="font-semibold text-stone-900">{item.label}</p>
-                  <p className="mt-1 text-sm text-stone-500">{item.detail}</p>
-                </div>
-              </div>
-            ))}
+          <div className="grid gap-6">
+            <PhotoPlaceholder
+              eyebrow="Photo position 01"
+              title="Craftsmanship and bond detail"
+              brief="Required photo: a portrait-oriented close-up of a mason at work or a richly lit brick bond detail with depth, shadow, and tactile texture."
+              className="min-h-[34rem]"
+            />
+            <PhotoPlaceholder
+              tone="light"
+              eyebrow="Photo position 02"
+              title="Design center and showroom"
+              brief="Required photo: the interior of the showroom with material boards, tables, brick pulls, and a polished client presentation setup."
+              className="min-h-[18rem]"
+            />
           </div>
         </div>
       </div>

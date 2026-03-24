@@ -1,67 +1,286 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* --- Brand Palette: Heritage Brick & Architectural Neutrals --- */
+  --color-brick-50: #fbf3ee;
+  --color-brick-100: #f4e2d6;
+  --color-brick-200: #e6c4ab;
+  --color-brick-300: #d7a37e;
+  --color-brick-400: #c17b53;
+  --color-brick-500: #9e4d2e;
+  --color-brick-600: #7d391f;
+  --color-brick-700: #5b2918;
+  --color-brick-800: #3b1d13;
+  --color-brick-900: #24130d;
 
-  /* Primary: Terracotta / Brick Reds */
-  --color-brick-50: #fdf5f0;
-  --color-brick-100: #fae8db;
-  --color-brick-200: #f3ccb0;
-  --color-brick-300: #e8a87a;
-  --color-brick-400: #d4764a;
-  --color-brick-500: #b8522a;
-  --color-brick-600: #9e3f1e;
-  --color-brick-700: #7e3219;
-  --color-brick-800: #5f2716;
-  --color-brick-900: #431c11;
+  --color-sand-50: #faf5ef;
+  --color-sand-100: #f5ede4;
+  --color-sand-200: #eadccf;
+  --color-sand-300: #d8c2ad;
+  --color-sand-400: #b89e86;
+  --color-sand-500: #907662;
+  --color-sand-600: #695344;
+  --color-sand-700: #4c3c31;
+  --color-sand-800: #2f2520;
+  --color-sand-900: #17110f;
 
-  /* Neutral: Warm Architectural Grays */
-  --color-stone-50: #faf9f7;
-  --color-stone-100: #f2f0ec;
-  --color-stone-200: #e4e0d9;
-  --color-stone-300: #cec8bd;
-  --color-stone-400: #a9a195;
-  --color-stone-500: #827a6e;
-  --color-stone-600: #635c52;
-  --color-stone-700: #4a453d;
-  --color-stone-800: #332f2a;
-  --color-stone-900: #1e1b18;
+  --color-brass-300: #dfc39b;
+  --color-brass-400: #c49d62;
+  --color-brass-500: #9f7740;
 
-  /* Accent: Deep Mortar / Charcoal */
-  --color-mortar-700: #3b3631;
-  --color-mortar-800: #2a2622;
-  --color-mortar-900: #1a1714;
+  --color-ink-50: #f8f4ef;
+  --color-ink-100: #e6ddd2;
+  --color-ink-200: #cdbfb2;
+  --color-ink-300: #aa9687;
+  --color-ink-400: #806c5d;
+  --color-ink-500: #5f4d41;
+  --color-ink-600: #49392f;
+  --color-ink-700: #352820;
+  --color-ink-800: #241b16;
+  --color-ink-900: #18110f;
+  --color-ink-950: #120c0a;
 
-  /* Semantic tokens */
-  --color-background: var(--color-stone-50);
-  --color-foreground: var(--color-stone-900);
-  --color-muted: var(--color-stone-200);
-  --color-muted-foreground: var(--color-stone-500);
+  --color-background: var(--color-sand-50);
+  --color-foreground: var(--color-ink-950);
+  --color-card: rgba(255, 250, 244, 0.82);
+  --color-card-foreground: var(--color-ink-900);
+  --color-border: rgba(90, 56, 40, 0.12);
   --color-primary: var(--color-brick-600);
-  --color-primary-foreground: #ffffff;
-  --color-accent: var(--color-brick-500);
-  --color-card: #ffffff;
-  --color-card-foreground: var(--color-stone-800);
-  --color-border: var(--color-stone-200);
+  --color-primary-foreground: #fff7f2;
+  --color-muted: var(--color-sand-200);
+  --color-muted-foreground: var(--color-ink-500);
 
-  /* Typography */
-  --font-serif: var(--font-playfair);
-  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
 }
 
-/* Smooth scroll */
+:root {
+  color-scheme: light;
+  --shadow-soft: 0 24px 80px rgba(63, 34, 20, 0.12);
+  --shadow-panel: 0 40px 120px rgba(34, 20, 14, 0.18);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(174, 90, 52, 0.12), transparent 24%),
+    radial-gradient(circle at 88% 10%, rgba(212, 170, 122, 0.12), transparent 18%),
+    linear-gradient(180deg, #f9f3ec 0%, #f4ece2 35%, #efe3d6 100%);
   color: var(--color-foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), sans-serif;
 }
 
-/* Selection color */
+body::before,
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+}
+
+body::before {
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 90%, rgba(120, 58, 32, 0.08), transparent 24%),
+    radial-gradient(circle at 100% 100%, rgba(59, 29, 19, 0.1), transparent 20%);
+}
+
+body::after {
+  z-index: -1;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(88, 53, 37, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88, 53, 37, 0.04) 1px, transparent 1px);
+  background-size: 160px 160px;
+}
+
 ::selection {
-  background-color: var(--color-brick-200);
-  color: var(--color-brick-900);
+  background-color: rgba(193, 123, 83, 0.35);
+  color: var(--color-ink-950);
+}
+
+a {
+  text-decoration: none;
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.section-panel,
+.dark-panel,
+.photo-placeholder {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2rem;
+}
+
+.section-panel {
+  border: 1px solid rgba(90, 56, 40, 0.12);
+  background: rgba(255, 250, 244, 0.76);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+}
+
+.section-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.55), transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 62px,
+      rgba(123, 77, 51, 0.045) 62px 63px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 142px,
+      rgba(123, 77, 51, 0.035) 142px 143px
+    );
+}
+
+.dark-panel {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(145deg, rgba(39, 25, 20, 0.96), rgba(18, 12, 10, 0.96));
+  box-shadow: var(--shadow-panel);
+}
+
+.dark-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at top right, rgba(223, 195, 155, 0.12), transparent 28%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 70px,
+      rgba(255, 255, 255, 0.04) 70px 71px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 160px,
+      rgba(255, 255, 255, 0.03) 160px 161px
+    );
+}
+
+.photo-placeholder {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(145deg, #9b512f 0%, #603120 48%, #241814 100%);
+  box-shadow: var(--shadow-panel);
+  color: #fff7f2;
+}
+
+.photo-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.18), transparent 46%),
+    radial-gradient(circle at top right, rgba(234, 190, 148, 0.18), transparent 32%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 72px,
+      rgba(255, 255, 255, 0.08) 72px 74px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 156px,
+      rgba(255, 255, 255, 0.07) 156px 158px
+    );
+}
+
+.photo-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 1rem;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.photo-placeholder-light {
+  border-color: rgba(90, 56, 40, 0.16);
+  background: linear-gradient(145deg, #f6ede3 0%, #ead8c6 52%, #d2b391 100%);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-ink-950);
+}
+
+.photo-placeholder-light::before {
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.55), transparent 46%),
+    radial-gradient(circle at top right, rgba(159, 119, 64, 0.14), transparent 30%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 72px,
+      rgba(85, 57, 42, 0.08) 72px 74px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 156px,
+      rgba(85, 57, 42, 0.07) 156px 158px
+    );
+}
+
+.photo-placeholder-light::after {
+  border-color: rgba(85, 57, 42, 0.12);
+}
+
+.photo-placeholder-dark {
+  background: linear-gradient(145deg, #241914 0%, #120d0b 100%);
+}
+
+.animate-rise {
+  animation: rise 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+
+.animate-rise-delayed {
+  animation: rise 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.12s both;
+}
+
+.animate-float {
+  animation: drift 10s ease-in-out infinite alternate;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(18px, -14px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rise,
+  .animate-rise-delayed,
+  .animate-float {
+    animation: none;
+  }
 }

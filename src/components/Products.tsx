@@ -1,73 +1,123 @@
-import Image from "next/image";
+import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 
-const products = [
+const collections = [
   {
+    label: "Commercial and Institutional",
     title: "Face Brick",
     description:
-      "A sustainable, colorfast, and versatile option available in the Tri-State area's most complete offering of patterns, colors, textures, and sizes.",
-    image: "/facebrick_22.jpg",
-    accent: "bg-brick-500",
+      "A sustainable, colorfast, and versatile category with a broad offering of patterns, colors, textures, and sizes for projects that need range without compromise.",
+    details: ["Broad texture range", "Color-matched blends", "Multiple size options"],
   },
   {
-    title: "Molded & Handmade Brick",
+    label: "Historic and Character-Rich",
+    title: "Molded and Handmade Brick",
     description:
-      "Authentic colonial aesthetics crafted locally in traditional wood-framed boxes, available in diverse sizes, colors, and textures.",
-    image: "/MoldedColonial.jpg",
-    accent: "bg-brick-600",
+      "Traditional, wood-molded character with the visual depth clients want when the goal is warmth, irregularity, and a more human finish.",
+    details: ["Old-world character", "Regional production", "Distinctive surface variation"],
   },
   {
-    title: "Thin Brick & Wall Systems",
+    label: "Adaptive and Modern Systems",
+    title: "Thin Brick and Wall Systems",
     description:
-      "Solutions for the fastest-growing market in masonry, ideal for PCI precast applications or traditional building makeovers.",
-    image: "/thinkbrick.jpg",
-    accent: "bg-brick-700",
+      "A fast-moving category for precast, retrofit, and new applications where masonry expression is needed without the same wall assembly.",
+    details: ["Ideal for retrofits", "Precast friendly", "Efficient installation paths"],
   },
+];
+
+const extendedPalette = [
+  "Specialty Block",
+  "Cast Stone",
+  "Mortar Systems",
+  "Matching Existing Masonry",
 ];
 
 export default function Products() {
   return (
-    <section id="products" className="py-20 lg:py-28 bg-white">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brick-500">
-            Our Products
-          </p>
-          <h2 className="mt-3 font-serif text-3xl font-bold text-stone-900 sm:text-4xl">
-            Products
-          </h2>
+    <section id="products" className="scroll-mt-28 py-24 lg:py-32">
+      <div className="mx-auto max-w-[90rem] px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-end">
+          <div>
+            <p className="eyebrow text-[color:var(--color-brick-500)]">
+              Collections
+            </p>
+            <h2 className="mt-4 font-serif text-4xl font-semibold leading-tight text-[color:var(--color-ink-950)] sm:text-5xl">
+              Materials that hold up at street level and in close detail.
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-[color:var(--color-ink-600)]">
+              The offering is curated for teams who care how the building reads
+              from forty feet away and four inches away, whether the brief calls
+              for quiet precision or deeper handmade character.
+            </p>
+          </div>
+
+          <PhotoPlaceholder
+            tone="light"
+            eyebrow="Photo position 04"
+            title="Material library wall"
+            brief="Required photo: a straight-on view of an impeccably organized wall of brick, block, cast stone, and mortar samples."
+            className="min-h-[18rem]"
+          />
         </div>
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-3">
-          {products.map((product) => (
-            <div
-              key={product.title}
-              className="group relative overflow-hidden rounded-xl border border-border bg-stone-50 transition-all hover:shadow-lg hover:shadow-brick-100/50"
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {collections.map((collection, index) => (
+            <article
+              key={collection.title}
+              className="section-panel flex h-full flex-col px-6 py-7 transition-transform duration-500 hover:-translate-y-1 sm:px-7"
             >
-              {/* Product image */}
-              <div className="relative h-48 w-full overflow-hidden">
-                <Image
-                  src={product.image}
-                  alt={product.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-stone-900/20 to-transparent" />
+              <div className="flex items-center justify-between gap-4">
+                <span className="eyebrow text-[color:var(--color-brick-500)]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="rounded-full border border-[color:rgba(70,42,29,0.08)] bg-white/65 px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[color:var(--color-ink-600)]">
+                  {collection.label}
+                </span>
               </div>
 
-              {/* Accent bar */}
-              <div className={`h-1 ${product.accent}`} />
+              <h3 className="mt-6 font-serif text-3xl font-semibold text-[color:var(--color-ink-950)]">
+                {collection.title}
+              </h3>
+              <p className="mt-4 text-base leading-7 text-[color:var(--color-ink-600)]">
+                {collection.description}
+              </p>
 
-              <div className="p-8">
-                <h3 className="font-serif text-xl font-bold text-stone-900">
-                  {product.title}
-                </h3>
-                <p className="mt-3 text-base leading-relaxed text-stone-500">
-                  {product.description}
-                </p>
+              <div className="mt-8 flex flex-wrap gap-2">
+                {collection.details.map((detail) => (
+                  <span
+                    key={detail}
+                    className="rounded-full bg-[rgba(158,77,46,0.08)] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--color-brick-600)]"
+                  >
+                    {detail}
+                  </span>
+                ))}
               </div>
-            </div>
+            </article>
           ))}
+        </div>
+
+        <div className="section-panel mt-8 px-6 py-6 sm:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="eyebrow text-[color:var(--color-brick-500)]">
+                Extended Palette
+              </p>
+              <p className="mt-3 max-w-2xl text-base leading-7 text-[color:var(--color-ink-600)]">
+                When the wall needs more than a single product category, Diener
+                supports the full material conversation around block, cast stone,
+                mortar, and the challenge of matching what already exists.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {extendedPalette.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-[color:rgba(70,42,29,0.08)] bg-white/65 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--color-ink-700)]"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
