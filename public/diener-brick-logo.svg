@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 300" role="img" aria-labelledby="title desc">
+  <title id="title">Diener Brick Company</title>
+  <desc id="desc">Diener Brick Company logo with arched Diener lettering, a red brick mark, and Brick Company text.</desc>
+  <rect width="830" height="300" fill="#fff"/>
+  <defs>
+    <path id="diener-arc" d="M 170 109 Q 415 0 660 109"/>
+  </defs>
+  <text fill="#241258" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="900" letter-spacing="18">
+    <textPath href="#diener-arc" startOffset="50%" text-anchor="middle">DIENER</textPath>
+  </text>
+  <g fill="#bd1838">
+    <rect x="382" y="96" width="77" height="19"/>
+    <rect x="342" y="120" width="77" height="19"/>
+    <rect x="424" y="120" width="77" height="19"/>
+    <rect x="302" y="145" width="77" height="20"/>
+    <rect x="383" y="145" width="77" height="20"/>
+    <rect x="464" y="145" width="77" height="20"/>
+    <rect x="261" y="171" width="76" height="20"/>
+    <rect x="342" y="171" width="76" height="20"/>
+    <rect x="423" y="171" width="76" height="20"/>
+    <rect x="504" y="171" width="76" height="20"/>
+    <rect x="220" y="195" width="76" height="20"/>
+    <rect x="301" y="195" width="76" height="20"/>
+    <rect x="382" y="195" width="76" height="20"/>
+    <rect x="463" y="195" width="76" height="20"/>
+    <rect x="544" y="195" width="78" height="20"/>
+  </g>
+  <text x="415" y="283" text-anchor="middle" fill="#241258" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="900" letter-spacing="3">BRICK COMPANY</text>
+</svg>
